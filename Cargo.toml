@@ -1,0 +1,11 @@
+[package]
+name = "bevy_explicit_instances"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20"
+bytemuck = "1"
+
+[dev-dependencies]
+bevy = { version = "0.20", features = ["free_camera"] }
