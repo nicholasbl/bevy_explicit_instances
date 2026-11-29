@@ -3,14 +3,15 @@
 use std::time::Instant;
 
 use bevy::{
-    camera::{primitives::Aabb, visibility::NoAutoAabb},
+    camera::primitives::Aabb,
     camera_controller::free_camera::{FreeCamera, FreeCameraPlugin},
     core_pipeline::prepass::DepthPrepass,
     prelude::*,
     window::PresentMode,
 };
 use bevy_explicit_instances::{
-    ExplicitInstancesPlugin, InstanceList, InstanceMaterial3d, pack_instance, set_position,
+    ExplicitInstancesPlugin, InstanceBounds, InstanceList, InstanceMaterial3d, pack_instance,
+    set_position,
 };
 
 const COLUMNS: usize = 500;
@@ -167,7 +168,7 @@ fn setup(
         ));
         if settings.fixed_bounds {
             let half = Vec3::new(COLUMNS as f32 * SPACING, ROWS as f32 * SPACING, 9.0) * 0.5;
-            batch.insert((Aabb::from_min_max(-half, half), NoAutoAabb));
+            batch.insert(InstanceBounds::Explicit(Aabb::from_min_max(-half, half)));
         }
     }
     println!(

@@ -1,10 +1,7 @@
 //! Run with `cargo run --example color_cubes`.
 
-use bevy::{
-    camera::{primitives::Aabb, visibility::NoAutoAabb},
-    prelude::*,
-};
-use bevy_explicit_instances::{InstanceList, InstanceMaterial3d, pack_instance};
+use bevy::{camera::primitives::Aabb, prelude::*};
+use bevy_explicit_instances::{InstanceBounds, InstanceList, InstanceMaterial3d, pack_instance};
 
 mod common;
 
@@ -63,11 +60,10 @@ fn setup(
         })),
         InstanceList::new(matrices),
         // Only the UVs change, so this bound also covers every future frame.
-        Aabb::from_min_max(
+        InstanceBounds::Explicit(Aabb::from_min_max(
             Vec3::new(-half_width, 0.0, -half_width),
             Vec3::new(half_width, 1.0, half_width),
-        ),
-        NoAutoAabb,
+        )),
     ));
 }
 

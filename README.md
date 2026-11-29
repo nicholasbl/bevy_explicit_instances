@@ -63,12 +63,14 @@ shared material's base-color texture.
 - Blended transparency, deferred rendering, normal and motion-vector
   prepasses, skinning, morph targets, lightmaps, and screen-space
   transmission are outside the supported path.
-- Automatic culling uses one aggregate `Aabb` per batch. Lifecycle observers
-  and mesh asset events invalidate affected batches. A change filter also
-  catches in-place edits to the mesh handle and instance list.
-- When the full range of motion is known, supply a conservative local
-  `Aabb` with `NoAutoAabb` to skip automatic bounds updates. This also helps
-  with UV-only animation. Editing instance data still uploads the list.
+- `InstanceBounds::Automatic` is the default. The plugin computes one
+  culling bound per batch and updates it when the mesh or list changes.
+- Use `InstanceBounds::Explicit(bounds)` when the full range of motion is
+  known. Supply a conservative local-space Bevy `Aabb` that includes the mesh
+  extents at every position. The plugin keeps Bevy's culling bound in sync
+  with the component and skips rebuilding it after instance edits. Replace the
+  component to change the bound. Instance edits still upload the list.
+- Use Bevy's `NoFrustumCulling` marker to bypass frustum culling for a batch.
 
 ## Examples
 

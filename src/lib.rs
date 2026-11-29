@@ -54,6 +54,8 @@ use bevy::{
 mod bounds;
 mod render;
 
+pub use bounds::InstanceBounds;
+
 /// Installs the renderer for explicit instance lists.
 #[derive(Default)]
 pub struct ExplicitInstancesPlugin;
@@ -146,6 +148,34 @@ pub fn pack_instance(
     )
 }
 
+/// Set the position of a packed instance
+#[inline]
 pub fn set_position(instance: &mut Mat4, position: Vec3) {
     instance.x_axis = position.extend(0.0);
+}
+
+/// Set the rotation of a packed instance
+#[inline]
+pub fn set_rotation(instance: &mut Mat4, rotation: Quat) {
+    instance.y_axis = rotation.to_array().into();
+}
+
+/// Set the scale of a packed instance
+#[inline]
+pub fn set_scale(instance: &mut Mat4, scale: Vec3) {
+    instance.z_axis = scale.extend(0.0);
+}
+
+/// Set the texture coordinate offset of a packed instance
+#[inline]
+pub fn set_texture_offset(instance: &mut Mat4, offset: Vec2) {
+    instance.w_axis.x = offset.x;
+    instance.w_axis.y = offset.y;
+}
+
+/// Set the texture coordinate scale of a packed instance
+#[inline]
+pub fn set_texture_scale(instance: &mut Mat4, scale: Vec2) {
+    instance.w_axis.z = scale.x;
+    instance.w_axis.w = scale.y;
 }

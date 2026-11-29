@@ -6,7 +6,7 @@ use std::{
 use bevy::{
     app::PluginsState,
     asset::RenderAssetUsages,
-    camera::{RenderTarget, ScalingMode},
+    camera::{RenderTarget, ScalingMode, primitives::Aabb},
     core_pipeline::{
         prepass::DepthPrepass,
         tonemapping::{DebandDither, Tonemapping},
@@ -23,7 +23,8 @@ use bevy::{
     winit::WinitPlugin,
 };
 use bevy_explicit_instances::{
-    ExplicitInstancesPlugin, InstanceList, InstanceMaterial3d, pack_instance, set_position,
+    ExplicitInstancesPlugin, InstanceBounds, InstanceList, InstanceMaterial3d, pack_instance,
+    set_position,
 };
 
 const WIDTH: u32 = 128;
@@ -150,6 +151,10 @@ fn forward_instancing_with_standard_material() {
             Mesh3d(indexed),
             InstanceMaterial3d(opaque_material),
             InstanceList::new(vec![tile(-23.0, 0.0), tile(-21.0, 0.5)]),
+            InstanceBounds::Explicit(Aabb::from_min_max(
+                Vec3::new(-23.5, -0.5, -0.5),
+                Vec3::new(-20.5, 0.5, 0.5),
+            )),
             Transform::from_xyz(20.0, 1.0, 0.0),
         ))
         .id();
